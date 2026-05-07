@@ -19,6 +19,10 @@ class UserRepository {
             runValidators: true,
         });
     }
+
+    async searchByEmail(email) {
+        return await User.findOne({ email }).select('name email avatar');
+    }
 }
 
 export default new UserRepository();

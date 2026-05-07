@@ -5,6 +5,7 @@ import { getMe } from './features/auth/authSlice';
 import LoginPage from './features/auth/LoginPage';
 import SignupPage from './features/auth/SignupPage';
 import Dashboard from './features/dashboard/Dashboard';
+import ProjectBoard from './features/projects/ProjectBoard';
 import ProtectedRoute from './components/ProtectedRoute';
 
 const App = () => {
@@ -12,7 +13,7 @@ const App = () => {
 
     useEffect(() => {
         dispatch(getMe());
-    }, [dispatch]);
+    }, []); // Only run once on mount
 
     return (
         <Routes>
@@ -21,6 +22,7 @@ const App = () => {
             
             <Route element={<ProtectedRoute />}>
                 <Route path="/" element={<Dashboard />} />
+                <Route path="/projects/:projectId" element={<ProjectBoard />} />
             </Route>
 
             {/* Fallback */}

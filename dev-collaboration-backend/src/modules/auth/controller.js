@@ -58,3 +58,13 @@ export const getMe = async (req, res) => {
         res.status(500).json({ success: false, message: error.message });
     }
 };
+
+export const updateMe = async (req, res) => {
+    try {
+        const { name, bio, skills } = req.body;
+        const user = await UserRepository.update(req.user.id, { name, bio, skills });
+        res.status(200).json({ success: true, data: user });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
