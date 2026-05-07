@@ -1,14 +1,14 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import api from '../../services/api';
 
-const API_URL = '/api/auth';
+const API_URL = '/auth';
 
 // Register user
 export const register = createAsyncThunk(
     'auth/register',
     async (userData, thunkAPI) => {
         try {
-            const response = await axios.post(`${API_URL}/register`, userData);
+            const response = await api.post(`${API_URL}/register`, userData);
             return response.data;
         } catch (error) {
             const message = error.response?.data?.message || error.message || error.toString();
@@ -22,7 +22,7 @@ export const login = createAsyncThunk(
     'auth/login',
     async (userData, thunkAPI) => {
         try {
-            const response = await axios.post(`${API_URL}/login`, userData);
+            const response = await api.post(`${API_URL}/login`, userData);
             return response.data;
         } catch (error) {
             const message = error.response?.data?.message || error.message || error.toString();
@@ -33,13 +33,13 @@ export const login = createAsyncThunk(
 
 // Logout user
 export const logout = createAsyncThunk('auth/logout', async () => {
-    await axios.get(`${API_URL}/logout`);
+    await api.get(`${API_URL}/logout`);
 });
 
 // Get user info
 export const getMe = createAsyncThunk('auth/getMe', async (_, thunkAPI) => {
     try {
-        const response = await axios.get(`${API_URL}/me`);
+        const response = await api.get(`${API_URL}/me`);
         return response.data;
     } catch (error) {
         const message = error.response?.data?.message || error.message || error.toString();
