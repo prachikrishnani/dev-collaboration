@@ -1,0 +1,28 @@
+# Root .gitignore for dev-collaboration project
+
+# Node modules (in case any are installed at root)
+node_modules/
+
+# Environment files
+.env
+.env.*
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE Files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific ignores
+/dev-collaboration-backend/node_modules/
+/dev-collaboration-frontend/node_modules/
+/dev-collaboration-backend/.env
+/dev-collaboration-frontend/.env
+
+# Build outputs
+dist/
+build/
