@@ -7,6 +7,8 @@ import SignupPage from './features/auth/SignupPage';
 import Dashboard from './features/dashboard/Dashboard';
 import ProjectBoard from './features/projects/ProjectBoard';
 import ProtectedRoute from './components/ProtectedRoute';
+import ForgotPassword from './features/auth/ForgotPassword';
+import ResetPassword from './features/auth/ResetPassword';
 
 const App = () => {
     const dispatch = useDispatch();
@@ -19,6 +21,8 @@ const App = () => {
         <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password/:token" element={<ResetPassword />} />
             
             <Route element={<ProtectedRoute />}>
                 <Route path="/" element={<Dashboard />} />

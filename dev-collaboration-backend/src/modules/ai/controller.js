@@ -40,3 +40,18 @@ export const suggestProjectRoadmap = async (req, res) => {
         res.status(500).json({ success: false, message: error.message });
     }
 };
+
+export const chat = async (req, res) => {
+    try {
+        const { message } = req.body;
+        if (!message) return res.status(400).json({ success: false, message: 'Message is required' });
+
+        const model = genAI.getGenerativeModel({ model: 'gemini-pro' });
+        const result = await model.generateContent(`You are Nexus AI, a premium assistant for a developer collaboration platform. Be professional, helpful, and concise. User asks: ${message}`);
+        const response = await result.response;
+        
+        res.status(200).json({ success: true, reply: response.text() });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'AI connection failed' });
+    }
+};

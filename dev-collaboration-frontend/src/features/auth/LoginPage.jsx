@@ -73,7 +73,7 @@ const LoginPage = () => {
                         <div className="space-y-2">
                             <div className="flex items-center justify-between ml-1">
                                 <label className="text-xs font-bold uppercase tracking-widest text-slate-500">Password</label>
-                                <a href="#" className="text-xs font-bold text-indigo-400 hover:text-indigo-300">Forgot?</a>
+                                <Link to="/forgot-password" title="Recover your account" className="text-xs font-bold text-indigo-400 hover:text-indigo-300">Forgot?</Link>
                             </div>
                             <div className="relative group">
                                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500 group-focus-within:text-indigo-400 transition-colors" />

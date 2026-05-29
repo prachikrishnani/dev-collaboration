@@ -31,6 +31,31 @@ const taskSchema = new mongoose.Schema({
     dueDate: {
         type: Date,
     },
+    startDate: {
+        type: Date,
+        default: Date.now,
+    },
+    createdBy: {
+        type: mongoose.Schema.ObjectId,
+        ref: 'User',
+    },
+    feedbacks: [{
+        user: { type: mongoose.Schema.ObjectId, ref: 'User' },
+        content: String,
+        createdAt: { type: Date, default: Date.now }
+    }],
+    comments: [{
+        user: { type: mongoose.Schema.ObjectId, ref: 'User' },
+        content: String,
+        createdAt: { type: Date, default: Date.now }
+    }],
+    activityLog: [{
+        user: { type: mongoose.Schema.ObjectId, ref: 'User' },
+        action: String,
+        fromStatus: String,
+        toStatus: String,
+        createdAt: { type: Date, default: Date.now }
+    }],
     order: {
         type: Number,
         default: 0,

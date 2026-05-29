@@ -1,63 +1,75 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --primary-color: #4f46e5;
+  --primary-contrast: #ffffff;
+  --secondary-color: #6366f1;
+  --secondary-contrast: #ffffff;
+  --bg-color: #020617;
+  --bg-contrast: #ffffff;
+  --primary-shadow: rgba(79, 70, 229, 0.2);
+  --font-main: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
-body {
-  margin: 0;
-  background-color: #020617;
-  color: #f8fafc;
-  overflow-x: hidden;
+/* Aggressive Theme Application */
+html, body, #root {
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: var(--bg-color) !important;
+  color: var(--bg-contrast) !important;
+  font-family: var(--font-main) !important;
+  min-height: 100vh !important;
+  width: 100% !important;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-/* Custom Glass Panels */
+/* Dashboard Sidebar & Main Area Sync */
+.sidebar {
+  background-color: var(--bg-color) !important;
+  filter: brightness(0.95);
+  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.main-content {
+  background-color: var(--bg-color) !important;
+}
+
+/* Dynamic Glass Panels */
 .glass-panel {
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 var(--primary-shadow) !important;
 }
 
 .glass-card {
-  background: rgba(30, 41, 59, 0.4);
+  background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 20px 0 var(--primary-shadow) !important;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.glass-card:hover {
-  background: rgba(30, 41, 59, 0.6);
-  border-color: rgba(99, 102, 241, 0.3);
+/* Adaptive Buttons */
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  color: var(--primary-contrast) !important;
+  box-shadow: 0 4px 15px 0 var(--primary-shadow) !important;
+  border: none !important;
+  font-weight: 800 !important;
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color) !important;
+  color: var(--secondary-contrast) !important;
+  box-shadow: 0 4px 15px 0 var(--primary-shadow) !important;
 }
 
 /* Custom Scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
+::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--primary-color);
   border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-/* Animations */
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
 }

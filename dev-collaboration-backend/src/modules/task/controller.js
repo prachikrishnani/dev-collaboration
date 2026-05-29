@@ -16,7 +16,8 @@ export const createTask = async (req, res) => {
             project: projectId,
             assignee,
             priority,
-            dueDate
+            dueDate,
+            createdBy: req.user.id
         });
 
         res.status(201).json({ success: true, data: task });
@@ -36,6 +37,20 @@ export const getProjectTasks = async (req, res) => {
 
 export const updateTask = async (req, res) => {
     try {
+        const oldTask = await TaskRepository.findById(req.params.id);
+        if (req.body.status && req.body.status !== oldTask.status) {
+            // Log status change
+            const activity = { 
+                user: req.user.id, 
+                action: 'Status Change', 
+                fromStatus: oldTask.status, 
+                toStatus: req.body.status,
+                createdAt: new Date()
+            };
+            if (!oldTask.activityLog) oldTask.activityLog = [];
+            oldTask.activityLog.push(activity);
+            await oldTask.save();
+        }
         const task = await TaskRepository.update(req.params.id, req.body);
         res.status(200).json({ success: true, data: task });
     } catch (error) {
@@ -47,6 +62,32 @@ export const deleteTask = async (req, res) => {
     try {
         await TaskRepository.delete(req.params.id);
         res.status(200).json({ success: true, message: 'Task deleted' });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+export const addFeedback = async (req, res) => {
+    try {
+        const task = await TaskRepository.findById(req.params.id);
+        if (!task) return res.status(404).json({ success: false, message: 'Task not found' });
+
+        task.feedbacks.push({ user: req.user.id, content: req.body.content });
+        await task.save();
+        res.status(200).json({ success: true, data: task });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+export const addComment = async (req, res) => {
+    try {
+        const task = await TaskRepository.findById(req.params.id);
+        if (!task) return res.status(404).json({ success: false, message: 'Task not found' });
+
+        task.comments.push({ user: req.user.id, content: req.body.content });
+        await task.save();
+        res.status(200).json({ success: true, data: task });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
